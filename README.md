@@ -1,36 +1,79 @@
-# discordpy-startup
+# 漫画ルーレット Discord Bot
 
-[![Deploy](https://www.herokucdn.com/deploy/button.svg)](https://heroku.com/deploy)
+## 概要
 
-- Herokuでdiscord.pyを始めるテンプレートです。
-- Use Template からご利用ください。
-- 使い方はこちら： [Discord Bot 最速チュートリアル【Python&Heroku&GitHub】 - Qiita](https://qiita.com/1ntegrale9/items/aa4b373e8895273875a8)
+指定スレッド（テキストチャンネル）内の投稿データとリアクション情報をPostgreSQLで管理し、  
+パネル上のボタンから「ランダム」「あとで読む」「お気に入り」などの絞り込みで投稿を紹介するDiscord Botです。  
+（例：`漫画ルーレット`パネル）
 
-## 各種ファイル情報
+- **投稿・リアクション管理を全てDBに保存し、高速なフィルタ・再抽選が可能**
+- **リアクション除外やユーザーごとのおすすめも実装しやすい設計**
+- **Discord上のパネルから直感的に利用可能**
 
-### discordbot.py
-PythonによるDiscordBotのアプリケーションファイルです。
+## 必要なもの
 
-### requirements.txt
-使用しているPythonのライブラリ情報の設定ファイルです。
+- Discord Botトークン
+- PostgreSQLデータベース
+- `.env`ファイル
 
-### Procfile
-Herokuでのプロセス実行コマンドの設定ファイルです。
+## インストール
 
-### runtime.txt
-Herokuでの実行環境の設定ファイルです。
+1. **リポジトリのクローン**
 
-### app.json
-Herokuデプロイボタンの設定ファイルです。
+    ```bash
+    git clone https://github.com/yourusername/roulette-bot.git
+    cd roulette-bot
+    ```
 
-### .github/workflows/flake8.yaml
-GitHub Actions による自動構文チェックの設定ファイルです。
+2. **パッケージのインストール**
 
-### .gitignore
-Git管理が不要なファイル/ディレクトリの設定ファイルです。
+    ```bash
+    pip install -r requirements.txt
+    ```
 
-### LICENSE
-このリポジトリのコードの権利情報です。MITライセンスの範囲でご自由にご利用ください。
+3. **.envファイルの作成**  
+   ルートディレクトリに `.env` ファイルを作り、下記を記入：
 
-### README.md
-このドキュメントです。
+    ```env
+    DISCORD_TOKEN=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+    DATABASE_URL=postgresql://user:password@host:port/dbname
+    THREAD_ID=1234567890123456789    # 投稿を管理したいテキストチャンネルのID
+    DEBUG_MODE=False
+    ```
+
+## 使い方
+
+1. **Botを起動**
+
+    ```bash
+    python main.py
+    ```
+
+2. **管理者が `/panel` コマンドを送信すると、専用パネルが出現**  
+   各種ボタンで「ランダム」「あとで読む」など自分好みの投稿をDiscord内で紹介します。
+
+3. **リアクション管理も自動でDBに反映**  
+   ボタン抽選や履歴照会の精度が向上します。
+
+## 主な機能
+
+- 投稿とリアクション情報のDB自動保存
+- ボタンによる投稿紹介（ランダム、あとで読む、お気に入り等）
+- 前回選んだ人を自動で除外（同じ作者ばかり当たらない工夫）
+- 管理用コマンド／ログ出力
+
+## 注意
+
+- PostgreSQLデータベースは事前に作成しておいてください
+- Discord Botには**メッセージ閲覧・リアクション管理権限**が必要です
+- `.env`に設定漏れがあると起動しません
+
+## ライセンス
+
+MIT License（またはご希望に合わせて記入）
+
+---
+
+### 作者
+
+しゅん K
